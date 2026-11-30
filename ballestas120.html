@@ -109,6 +109,7 @@
   .video-section .section-title { color: var(--blanco); margin-bottom: 12px; }
   .video-section .section-desc { color: rgba(248,246,242,0.5); margin: 0 auto 36px; }
   .video-placeholder { max-width: 760px; margin: 0 auto; background: rgba(248,246,242,0.05); border: 1px solid rgba(248,246,242,0.1); aspect-ratio: 16/9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(248,246,242,0.4); font-size: 13px; font-weight: 300; }
+  .video-player { display: block; width: 100%; max-width: 760px; margin: 0 auto; aspect-ratio: 16/9; background: #000; }
   .play-icon { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid rgba(248,246,242,0.25); display: flex; align-items: center; justify-content: center; font-size: 20px; color: rgba(248,246,242,0.5); }
 
   .chat-section { background: #F0EDE7; padding: 80px 6vw; }
@@ -184,7 +185,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.477 2 2 6.477 2 11.998c0 1.771.465 3.432 1.279 4.869L2.049 21.95l5.244-1.197c1.37.751 2.941 1.183 4.605 1.183 5.52 0 9.997-4.477 9.997-9.998 0-5.52-4.477-9.938-9.997-9.938z"/></svg>
         Consultar por WhatsApp
       </a>
-      <a href="#galeria" class="btn-secondary">Ver interiores</a>
+      <a href="#video" class="btn-secondary">Ver recorrido en video</a>
     </div>
   </div>
   <div class="hero-dots" id="heroDots">
@@ -305,12 +306,10 @@
 
 <section class="video-section" id="video">
   <h2 class="section-title">Recorrido virtual</h2>
-  <p class="section-desc">Video de render completo — próximamente disponible.</p>
-  <div class="video-placeholder" id="videoArea">
-    <div class="play-icon">▶</div>
-    <span>Video de render en alta calidad</span>
-    <span style="font-size:11px;opacity:0.6;">Consulta por WhatsApp para recibirlo directamente</span>
-  </div>
+  <p class="section-desc">Recorre el edificio por dentro: fachada, cocheras, cocina, dormitorios y baños.</p>
+  <video class="video-player" controls playsinline preload="none" poster="ballestas120/recorrido-portada.jpg">
+    <source src="ballestas120/recorrido.mp4" type="video/mp4">
+  </video>
 </section>
 
 <section class="ubicacion-section" id="ubicacion">
@@ -344,7 +343,7 @@
   <p class="section-desc">Respuestas inmediatas sobre el proyecto.</p>
   <div class="chat-wrapper">
     <div class="chat-intro">
-      <p>Haz clic en una pregunta o escribe la tuya. Para coordinar visita o recibir el video completo, usa el botón de WhatsApp.</p>
+      <p>Haz clic en una pregunta o escribe la tuya. Para coordinar una visita, usa el botón de WhatsApp.</p>
       <div class="faq-chips">
         <button class="chip" onclick="askFaq('¿Cuántos dormitorios tienen los flats?')">¿Cuántos dormitorios tienen los flats?</button>
         <button class="chip" onclick="askFaq('¿Los departamentos incluyen cochera?')">¿Los departamentos incluyen cochera?</button>
@@ -368,7 +367,7 @@
 
 <section class="contacto-section" id="contacto">
   <h2 class="section-title">¿Te interesa alguna unidad?</h2>
-  <p><strong style="color:var(--blanco);font-weight:500">Quedan 7 de 8 unidades a precio de preventa.</strong> Escríbenos para recibir precios actualizados, coordinar una visita presencial o solicitar el video completo del render. Respuesta en minutos.</p>
+  <p><strong style="color:var(--blanco);font-weight:500">Quedan 7 de 8 unidades a precio de preventa.</strong> Escríbenos para recibir precios actualizados, coordinar una visita presencial o resolver cualquier duda. Respuesta en minutos.</p>
   <a href="https://wa.me/51944116759?text=Hola,%20me%20interesa%20información%20sobre%20los%20departamentos%20en%20Av.%20Ballestas%20120,%20Chorrillos." class="btn-wa" target="_blank">
     <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.477 2 2 6.477 2 11.998c0 1.771.465 3.432 1.279 4.869L2.049 21.95l5.244-1.197c1.37.751 2.941 1.183 4.605 1.183 5.52 0 9.997-4.477 9.997-9.998 0-5.52-4.477-9.938-9.997-9.938z"/></svg>
     Consultar por WhatsApp
