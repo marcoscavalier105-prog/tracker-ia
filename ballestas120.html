@@ -30,11 +30,12 @@
   .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg,rgba(28,28,26,0.72) 0%,rgba(28,28,26,0.30) 55%,transparent 100%); }
   .hero-slide:nth-child(1) { background-image: linear-gradient(105deg,rgba(28,28,26,0.75) 0%,rgba(28,28,26,0.25) 60%,transparent 100%),url("ballestas120/01.jpg"); background-size:cover; background-position:center; }
 .hero-slide:nth-child(2) { background-image: linear-gradient(105deg,rgba(28,28,26,0.75) 0%,rgba(28,28,26,0.25) 60%,transparent 100%),url("ballestas120/02.jpg"); background-size:cover; background-position:center; }
-.hero-slide:nth-child(3) { background-image: linear-gradient(105deg,rgba(28,28,26,0.75) 0%,rgba(28,28,26,0.25) 60%,transparent 100%),url("ballestas120/03.jpg"); background-size:cover; background-position:center; }
-.hero-slide:nth-child(4) { background-image: linear-gradient(105deg,rgba(28,28,26,0.75) 0%,rgba(28,28,26,0.25) 60%,transparent 100%),url("ballestas120/04.jpg"); background-size:cover; background-position:center; }
+.hero-slide:nth-child(3) { background-image: linear-gradient(105deg,rgba(28,28,26,0.75) 0%,rgba(28,28,26,0.25) 60%,transparent 100%),url("ballestas120/08.jpg"); background-size:cover; background-position:center; }
+.hero-slide:nth-child(4) { background-image: linear-gradient(105deg,rgba(28,28,26,0.75) 0%,rgba(28,28,26,0.25) 60%,transparent 100%),url("ballestas120/24.jpg"); background-size:cover; background-position:center; }
 
   .hero-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 6vw 8vh; max-width: 780px; }
   .hero-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 0.18em; color: var(--dorado); margin-bottom: 20px; text-transform: uppercase; }
+  .hero-badge { display: inline-block; margin-bottom: 20px; padding: 7px 14px; background: rgba(139,105,20,0.9); color: var(--blanco); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; }
   .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px,7vw,88px); font-weight: 300; line-height: 1.0; color: var(--blanco); margin-bottom: 28px; }
   .hero-title em { font-style: italic; color: var(--crema); }
   .hero-sub { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 300; color: rgba(248,246,242,0.72); max-width: 460px; line-height: 1.65; margin-bottom: 40px; }
@@ -68,6 +69,7 @@
   .gimg img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
   .gimg:hover img { transform: scale(1.04); }
   .gimg.tall { grid-row: span 2; }
+  .gallery-grid--3 { grid-template-columns: 2fr 1fr; }
 
   .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(28,28,26,0.95); display: none; align-items: center; justify-content: center; }
   .lightbox.open { display: flex; }
@@ -85,6 +87,8 @@
   .spec-card { background: rgba(248,246,242,0.04); padding: 36px 32px; border-left: 2px solid var(--dorado); }
   .spec-type { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--blanco); margin-bottom: 12px; }
   .spec-detail { font-size: 13px; color: rgba(248,246,242,0.55); line-height: 1.8; font-weight: 300; }
+  .spec-wa { display: inline-block; margin-top: 20px; padding: 12px 20px; background: var(--verde); color: var(--blanco); font-size: 13px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+  .spec-wa:hover { background: #1f3620; }
   .spec-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--dorado); margin-top: 16px; }
 
   .acabados-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 2px; margin-top: 40px; }
@@ -141,7 +145,8 @@
     .stats-bar { grid-template-columns: 1fr 1fr; }
     .stat { border-right: none; border-bottom: 1px solid rgba(248,246,242,0.08); }
     .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .gimg.tall { grid-row: span 1; }
+    .gimg.tall { grid-row: span 1; grid-column: span 2; aspect-ratio: 16/9; }
+    .gimg:not(.tall) { aspect-ratio: 4/3; }
     .ubicacion-layout { grid-template-columns: 1fr; }
     .chat-wrapper { grid-template-columns: 1fr; }
     .chat-box { height: 320px; }
@@ -171,6 +176,7 @@
   </div>
   <div class="hero-content">
     <span class="hero-label">Chorrillos · Lima · Preventa</span>
+    <span class="hero-badge">Quedan 7 de 8 unidades · Precio de preventa por tiempo limitado</span>
     <h1 class="hero-title">Vivir bien<br><em>empieza aquí</em></h1>
     <p class="hero-sub">Departamentos y dúplex de diseño en Av. Ballestas 120, en el corazón residencial de Chorrillos. Fachada con jardines verticales, acabados premium y cada detalle pensado para ti.</p>
     <div class="hero-cta-row">
@@ -210,36 +216,34 @@
     <div class="gimg tall" onclick="openLb(0)"><img loading="lazy" decoding="async" src="ballestas120/01.jpg" alt="Fachada principal"></div>
     <div class="gimg" onclick="openLb(1)"><img loading="lazy" decoding="async" src="ballestas120/02.jpg" alt="Terraza con pergolado"></div>
     <div class="gimg" onclick="openLb(2)"><img loading="lazy" decoding="async" src="ballestas120/05.jpg" alt="Acceso y cocheras"></div>
-    <div class="gimg" onclick="openLb(3)"><img loading="lazy" decoding="async" src="ballestas120/06.jpg" alt="Cochera interior"></div>
+    <div class="gimg" onclick="openLb(3)"><img loading="lazy" decoding="async" src="ballestas120/06.jpg" alt="Cochera"></div>
     <div class="gimg" onclick="openLb(4)"><img loading="lazy" decoding="async" src="ballestas120/07.jpg" alt="Hall de ingreso"></div>
   </div>
   <div class="gallery-grid" id="tab-sala">
-    <div class="gimg tall" onclick="openLb(20)"><img loading="lazy" decoding="async" src="ballestas120/08.jpg" alt="Sala comedor dúplex"></div>
-    <div class="gimg" onclick="openLb(21)"><img loading="lazy" decoding="async" src="ballestas120/09.jpg" alt="Cocina dúplex"></div>
-    <div class="gimg" onclick="openLb(5)"><img loading="lazy" decoding="async" src="ballestas120/10.jpg" alt="Cocina flat"></div>
-    <div class="gimg" onclick="openLb(7)"><img loading="lazy" decoding="async" src="ballestas120/11.jpg" alt="Cocina isla"></div>
-    <div class="gimg" onclick="openLb(6)"><img loading="lazy" decoding="async" src="ballestas120/12.jpg" alt="Sala flat"></div>
+    <div class="gimg tall" onclick="openLb(5)"><img loading="lazy" decoding="async" src="ballestas120/08.jpg" alt="Sala comedor"></div>
+    <div class="gimg" onclick="openLb(6)"><img loading="lazy" decoding="async" src="ballestas120/09.jpg" alt="Cocina"></div>
+    <div class="gimg" onclick="openLb(7)"><img loading="lazy" decoding="async" src="ballestas120/11.jpg" alt="Cocina con barra"></div>
+    <div class="gimg" onclick="openLb(8)"><img loading="lazy" decoding="async" src="ballestas120/10.jpg" alt="Cocina integrada"></div>
+    <div class="gimg" onclick="openLb(9)"><img loading="lazy" decoding="async" src="ballestas120/03.jpg" alt="Ingreso y pasillo"></div>
   </div>
   <div class="gallery-grid" id="tab-dormitorios">
-    <div class="gimg tall" onclick="openLb(24)"><img loading="lazy" decoding="async" src="ballestas120/13.jpg" alt="Dormitorio clóset dúplex"></div>
-    <div class="gimg" onclick="openLb(25)"><img loading="lazy" decoding="async" src="ballestas120/14.jpg" alt="Mueble TV dúplex"></div>
-    <div class="gimg" onclick="openLb(16)"><img loading="lazy" decoding="async" src="ballestas120/15.jpg" alt="Dormitorio principal"></div>
-    <div class="gimg" onclick="openLb(14)"><img loading="lazy" decoding="async" src="ballestas120/16.jpg" alt="Dormitorio secundario"></div>
-    <div class="gimg" onclick="openLb(28)"><img loading="lazy" decoding="async" src="ballestas120/17.jpg" alt="Mueble TV empotrado"></div>
+    <div class="gimg tall" onclick="openLb(10)"><img loading="lazy" decoding="async" src="ballestas120/24.jpg" alt="Dormitorio principal"></div>
+    <div class="gimg" onclick="openLb(11)"><img loading="lazy" decoding="async" src="ballestas120/13.jpg" alt="Dormitorio con clóset empotrado"></div>
+    <div class="gimg" onclick="openLb(12)"><img loading="lazy" decoding="async" src="ballestas120/16.jpg" alt="Dormitorio secundario"></div>
+    <div class="gimg" onclick="openLb(13)"><img loading="lazy" decoding="async" src="ballestas120/14.jpg" alt="Mueble de TV"></div>
+    <div class="gimg" onclick="openLb(14)"><img loading="lazy" decoding="async" src="ballestas120/28.jpg" alt="Mueble de TV empotrado"></div>
   </div>
-  <div class="gallery-grid" id="tab-banos">
-    <div class="gimg tall" onclick="openLb(27)"><img loading="lazy" decoding="async" src="ballestas120/18.jpg" alt="Baño dúplex"></div>
-    <div class="gimg" onclick="openLb(12)"><img loading="lazy" decoding="async" src="ballestas120/19.jpg" alt="Baño ducha"></div>
-    <div class="gimg" onclick="openLb(13)"><img loading="lazy" decoding="async" src="ballestas120/20.jpg" alt="Baño cerámica"></div>
-    <div class="gimg" onclick="openLb(27)"><img loading="lazy" decoding="async" src="ballestas120/18.jpg" alt="Mueble baño"></div>
-    <div class="gimg" onclick="openLb(12)"><img loading="lazy" decoding="async" src="ballestas120/19.jpg" alt="Vidrio templado"></div>
+  <div class="gallery-grid gallery-grid--3" id="tab-banos">
+    <div class="gimg tall" onclick="openLb(15)"><img loading="lazy" decoding="async" src="ballestas120/15.jpg" alt="Baño con mueble flotante"></div>
+    <div class="gimg" onclick="openLb(16)"><img loading="lazy" decoding="async" src="ballestas120/20.jpg" alt="Ducha con vidrio templado"></div>
+    <div class="gimg" onclick="openLb(17)"><img loading="lazy" decoding="async" src="ballestas120/29.jpg" alt="Ducha y cerámica decorativa"></div>
   </div>
   <div class="gallery-grid" id="tab-otros">
-    <div class="gimg tall" onclick="openLb(19)"><img loading="lazy" decoding="async" src="ballestas120/21.jpg" alt="Ingreso dúplex"></div>
-    <div class="gimg" onclick="openLb(26)"><img loading="lazy" decoding="async" src="ballestas120/22.jpg" alt="Lavandería dúplex"></div>
-    <div class="gimg" onclick="openLb(22)"><img loading="lazy" decoding="async" src="ballestas120/23.jpg" alt="Pasillo dúplex"></div>
-    <div class="gimg" onclick="openLb(9)"><img loading="lazy" decoding="async" src="ballestas120/04.jpg" alt="Lavandería flat"></div>
-    <div class="gimg" onclick="openLb(18)"><img loading="lazy" decoding="async" src="ballestas120/24.jpg" alt="Escalera dúplex"></div>
+    <div class="gimg tall" onclick="openLb(18)"><img loading="lazy" decoding="async" src="ballestas120/12.jpg" alt="Lavandería"></div>
+    <div class="gimg" onclick="openLb(19)"><img loading="lazy" decoding="async" src="ballestas120/04.jpg" alt="Lavandería con encimera de granito"></div>
+    <div class="gimg" onclick="openLb(20)"><img loading="lazy" decoding="async" src="ballestas120/21.jpg" alt="Escalera interior dúplex"></div>
+    <div class="gimg" onclick="openLb(21)"><img loading="lazy" decoding="async" src="ballestas120/31.jpg" alt="Escalera"></div>
+    <div class="gimg" onclick="openLb(22)"><img loading="lazy" decoding="async" src="ballestas120/19.jpg" alt="Pasillo"></div>
   </div>
 </section>
 
@@ -252,7 +256,7 @@
 
 <section class="specs-section" id="tipologias">
   <h2 class="section-title">Tipologías</h2>
-  <p class="section-desc">Dos tipos de unidades, diseñadas para adaptarse a distintos momentos de vida.</p>
+  <p class="section-desc">Dos tipos de unidades, diseñadas para adaptarse a distintos momentos de vida. <strong style="color:var(--dorado);font-weight:500">Quedan 7 de 8 unidades.</strong></p>
   <div class="specs-grid">
     <div class="spec-card">
       <div class="spec-type">Flat</div>
@@ -266,6 +270,7 @@
         <em style="font-size:.85em;color:var(--texto-suave)">*m² a confirmar con planos definitivos</em>
       </div>
       <div class="spec-price">Desde $105,000 · Reserva $5,000</div>
+      <a class="spec-wa" href="https://wa.me/51944116759?text=Hola%2C%20me%20interesa%20un%20flat%20en%20Av.%20Ballestas%20120%2C%20Chorrillos%20%28desde%20%24105%2C000%29.%20%C2%BFQu%C3%A9%20unidades%20tienen%20disponibles%3F" target="_blank" rel="noopener">Consultar por un flat →</a>
     </div>
     <div class="spec-card">
       <div class="spec-type">Dúplex</div>
@@ -280,6 +285,7 @@
         <em style="font-size:.85em;color:var(--texto-suave)">*m² a confirmar con planos definitivos</em>
       </div>
       <div class="spec-price">$135,000 · Reserva $5,000</div>
+      <a class="spec-wa" href="https://wa.me/51944116759?text=Hola%2C%20me%20interesa%20el%20d%C3%BAplex%20de%20%24135%2C000%20en%20Av.%20Ballestas%20120%2C%20Chorrillos.%20%C2%BFSigue%20disponible%3F" target="_blank" rel="noopener">Consultar por el dúplex →</a>
     </div>
   </div>
 </section>
@@ -362,7 +368,7 @@
 
 <section class="contacto-section" id="contacto">
   <h2 class="section-title">¿Te interesa alguna unidad?</h2>
-  <p>Escríbenos para recibir precios actualizados, coordinar una visita presencial o solicitar el video completo del render. Respuesta en minutos.</p>
+  <p><strong style="color:var(--blanco);font-weight:500">Quedan 7 de 8 unidades a precio de preventa.</strong> Escríbenos para recibir precios actualizados, coordinar una visita presencial o solicitar el video completo del render. Respuesta en minutos.</p>
   <a href="https://wa.me/51944116759?text=Hola,%20me%20interesa%20información%20sobre%20los%20departamentos%20en%20Av.%20Ballestas%20120,%20Chorrillos." class="btn-wa" target="_blank">
     <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.998 2C6.477 2 2 6.477 2 11.998c0 1.771.465 3.432 1.279 4.869L2.049 21.95l5.244-1.197c1.37.751 2.941 1.183 4.605 1.183 5.52 0 9.997-4.477 9.997-9.998 0-5.52-4.477-9.938-9.997-9.938z"/></svg>
     Consultar por WhatsApp
@@ -387,32 +393,24 @@ const allImgs = [
   "ballestas120/05.jpg",
   "ballestas120/06.jpg",
   "ballestas120/07.jpg",
-  "ballestas120/10.jpg",
-  "ballestas120/12.jpg",
-  "ballestas120/11.jpg",
-  "ballestas120/03.jpg",
-  "ballestas120/04.jpg",
-  "ballestas120/27.jpg",
-  "ballestas120/27.jpg",
-  "ballestas120/19.jpg",
-  "ballestas120/20.jpg",
-  "ballestas120/16.jpg",
-  "ballestas120/28.jpg",
-  "ballestas120/15.jpg",
-  "ballestas120/29.jpg",
-  "ballestas120/24.jpg",
-  "ballestas120/21.jpg",
   "ballestas120/08.jpg",
   "ballestas120/09.jpg",
-  "ballestas120/23.jpg",
+  "ballestas120/11.jpg",
+  "ballestas120/10.jpg",
+  "ballestas120/03.jpg",
+  "ballestas120/24.jpg",
   "ballestas120/13.jpg",
-  "ballestas120/13.jpg",
+  "ballestas120/16.jpg",
   "ballestas120/14.jpg",
-  "ballestas120/22.jpg",
-  "ballestas120/18.jpg",
-  "ballestas120/17.jpg",
-  "ballestas120/30.jpg",
+  "ballestas120/28.jpg",
+  "ballestas120/15.jpg",
+  "ballestas120/20.jpg",
+  "ballestas120/29.jpg",
+  "ballestas120/12.jpg",
+  "ballestas120/04.jpg",
+  "ballestas120/21.jpg",
   "ballestas120/31.jpg",
+  "ballestas120/19.jpg"
 ];
 
 let currentSlide = 0;
@@ -458,7 +456,7 @@ const faqDB = {
   'financiamiento': { keys: ['financiamiento','banco','mivivienda','crédito','credito','hipoteca','prestamo','préstamo','cuota'], ans: 'Se puede coordinar financiamiento bancario con las principales entidades del sistema financiero peruano. La elegibilidad para Fondo MiVivienda se confirma según el precio final de cada unidad. Consulta por WhatsApp para que te orientemos.' },
   'visita': { keys: ['visitar','visita','ver','conocer','obra','presencial'], ans: 'Sí, puedes coordinar una visita presencial. El asesor vive a la vuelta del proyecto y puede acompañarte personalmente. Escríbenos por WhatsApp para coordinar horario. 📍 Av. Ballestas 120, Chorrillos.' },
   'duplex': { keys: ['duplex','dúplex','diferencia','flat','escalera','dos pisos','nivel'], ans: 'El flat es en un solo nivel (~76–82 m²): sala, cocina, dormitorios y baños todo en el mismo piso. El dúplex tiene ~164 m² en dos niveles conectados por escalera interior privada. Los dúplex están en la parte superior del edificio con acceso a terraza.' },
-  'precio': { keys: ['precio','costo','cuánto','cuanto','vale','valor','soles','dólares','dolares','usd'], ans: 'Flats desde $105,000 (3 dorm., 2do/3er piso) hasta $108,000 (2 dorm., 1er piso con cochera). Dúplex de 164 m² a $135,000. Reserva tu unidad desde $5,000. Escríbenos por WhatsApp para confirmar disponibilidad. 💬' },
+  'precio': { keys: ['precio','costo','cuánto','cuanto','vale','valor','soles','dólares','dolares','usd'], ans: 'Quedan 7 de 8 unidades. Flats desde $105,000 (3 dorm., 2do/3er piso) hasta $108,000 (2 dorm., 1er piso con cochera). Dúplex de 164 m² a $135,000. Reserva tu unidad desde $5,000. Escríbenos por WhatsApp para confirmar disponibilidad. 💬' },
   'area': { keys: ['area','área','m2','metros','tamaño','tamanio','grande','pequeño'], ans: 'Flats del 1er piso: ~76 m² (2 dorm. + cochera). 2do y 3er piso: ~82 m² (3 dorm.). Dúplex: ~164 m² en dos plantas. Áreas a confirmar con planos definitivos. Consúltanos por WhatsApp.' },
   'ubicacion': { keys: ['ubicacion','ubicación','donde','dónde','barrio','zona','chorrillos','ballestas'], ans: 'El proyecto está en Av. Ballestas 120, Chorrillos — zona residencial tranquila, a pocas cuadras del Malecón Cedros de Villa, cerca de supermercados, colegios, paradero Metropolitano y con acceso rápido a Miraflores y San Isidro.' }
 };
